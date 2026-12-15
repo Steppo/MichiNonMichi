@@ -12,7 +12,7 @@
     "msgKo": "Ma come?! Era un cucciolo."
   },
   {
-    "url": "./immagini/michi3.png",
+    "url": "./immagini/michi3.jpg",
     "isMichi": true,
     "msgOk": "Proprio lui! Qua era a CACCIA!",
     "msgKo": "Nooo! Questo è proprio lui! Qua era a CACCIA!"
@@ -30,13 +30,13 @@
     "msgKo": "Cap totale, Mich nel club!"
   },
   {
-    "url": "./immagini/michi6.png",
+    "url": "./immagini/michi6.jpg",
     "isMichi": true,
     "msgOk": "Stupido sexy Mich!",
     "msgKo": "Stupido sexy Mich!"
   },
   {
-    "url": "./immagini/michi7.png",
+    "url": "./immagini/michi7.jpg",
     "isMichi": true,
     "msgOk": "Che romantico, guarda l'orizzonte!",
     "msgKo": "Vabbè dai, era di spalle..."
@@ -60,7 +60,7 @@
     "msgKo": "Seeee, je piacerebbe..."
   },
   {
-    "url": "./immagini/sciurca.png",
+    "url": "./immagini/sciurca.jpg",
     "isMichi": false,
     "msgOk": "Ulalà, bien mon amì! C'est lo Sciurca!",
     "msgKo": "Qu'est-ce que c'est uno Sciurca? Era lui lo Sciurca!"
@@ -78,37 +78,37 @@
     "msgKo": "Vabbè brother però manco a fa' così..."
   },
   {
-    "url": "./immagini/nero.png",
+    "url": "./immagini/nero.jpg",
     "isMichi": false,
     "msgOk": "Un tizio nero.",
     "msgKo": "Un tizio nero."
   },
   {
-    "url": "./immagini/loris.png",
+    "url": "./immagini/loris.jpg",
     "isMichi": false,
     "msgOk": "Bel cappello.",
     "msgKo": "Qualità dell'immagine non top, però..."
   },
   {
-    "url": "./immagini/steppo.png",
+    "url": "./immagini/steppo.jpg",
     "isMichi": false,
     "msgOk": "Sì era il mio pisello quello.",
     "msgKo": "Forse ti ha distratto qualcosa?"
   },
   {
-    "url": "./immagini/sudo.png",
+    "url": "./immagini/sudo.jpg",
     "isMichi": false,
     "msgOk": "Non fotti col boss.",
     "msgKo": "Mamma mia che stile ragazzi!"
   },
   {
-    "url": "./immagini/momo.png",
+    "url": "./immagini/momo.jpg",
     "isMichi": false,
     "msgOk": "S'è fatto il fisichino il ragazzo.",
     "msgKo": "Il pettorale inganna..."
   },
   {
-    "url": "./immagini/longo1.png",
+    "url": "./immagini/longo1.jpg",
     "isMichi": false,
     "msgOk": "Minchia il Longo sembrava Michi qua!",
     "msgKo": "Sembrava Michi per davvero, ma è quel toro del LONGO!"
