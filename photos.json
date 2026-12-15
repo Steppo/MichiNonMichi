@@ -42,6 +42,18 @@
     "msgKo": "Vabbè dai, era di spalle..."
   },
   {
+    "url": "./immagini/michi8.jpg",
+    "isMichi": true,
+    "msgOk": "Svegliatelo!",
+    "msgKo": "Se ciao, buonanotte!"
+  },
+  {
+    "url": "./immagini/michi9.jpg",
+    "isMichi": true,
+    "msgOk": "Ciurma, all'arrembaggio!",
+    "msgKo": "Un po' più a destra, un po' più a sinistra."
+  },
+  {
     "url": "./immagini/schwarzenegger.avif",
     "isMichi": false,
     "msgOk": "Un paio di Hyrox ancora e ci siamo...",
