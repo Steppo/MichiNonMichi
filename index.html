@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Michi o non Michi? — Edizione Indovina Chi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Anton (GTA Display), Pacifico (Vice Script), Inter (UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --vice-pink: #ff2a85;
+            --vice-cyan: #00f0ff;
+            --vice-orange: #ff7b00;
+            --vice-purple: #2b0b42;
+            --vice-dark: #0e0518;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(160deg, #130424 0%, #3a0b52 45%, #8a1c5c 80%, #ff5e3a 100%);
+            background-attachment: fixed;
+            color: #ffffff;
+            height: 100dvh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior: none;
+        }
+
+        button {
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .font-gta {
+            font-family: 'Anton', sans-serif;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .font-vice {
+            font-family: 'Pacifico', cursive;
+        }
+
+        /* Subtle retro CRT scanlines */
+        .scanlines {
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0) 0px,
+                rgba(255, 255, 255, 0) 2px,
+                rgba(0, 0, 0, 0.12) 3px,
+                rgba(0, 0, 0, 0.12) 4px
+            );
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Neon text & box glows */
+        .neon-text-pink {
+            text-shadow: 0 0 10px rgba(255, 42, 133, 0.8), 0 0 25px rgba(255, 42, 133, 0.5);
+        }
+
+        .neon-text-cyan {
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.8), 0 0 25px rgba(0, 240, 255, 0.5);
+        }
+
+        .neon-border-pink {
+            box-shadow: 0 0 15px rgba(255, 42, 133, 0.45), inset 0 0 10px rgba(255, 42, 133, 0.2);
+        }
+
+        .neon-border-cyan {
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.45), inset 0 0 10px rgba(0, 240, 255, 0.2);
+        }
+
+        /* GTA-style WASTED / PASSED animations */
+        @keyframes popIn {
+            0% { transform: scale(0.85); opacity: 0; }
+            70% { transform: scale(1.03); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .animate-pop {
+            animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Palm tree silhouettes */
+        .palm-bg {
+            position: fixed;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.22;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center p-3 sm:p-6">
+
+    <!-- Retro Scanlines Overlay -->
+    <div class="scanlines"></div>
+
+    <!-- Decorative Vice City Palm Silhouettes -->
+    <svg class="palm-bg left-0 w-48 sm:w-72 text-black" viewBox="0 0 200 260" fill="currentColor" aria-hidden="true">
+        <path d="M40 260 C55 180, 70 130, 85 95 C90 85, 95 85, 95 95 C85 135, 72 185, 62 260 Z"/>
+        <path d="M88 92 C60 65, 25 65, 5 85 C30 78, 55 82, 82 98 Z"/>
+        <path d="M90 88 C75 50, 45 30, 15 35 C45 45, 68 62, 85 92 Z"/>
+        <path d="M92 88 C105 45, 140 30, 175 40 C140 48, 115 62, 96 92 Z"/>
+        <path d="M94 94 C130 70, 165 75, 190 100 C160 88, 130 85, 96 100 Z"/>
+        <path d="M86 98 C55 105, 30 125, 20 150 C40 130, 62 115, 88 104 Z"/>
+    </svg>
+    <svg class="palm-bg right-0 w-44 sm:w-64 text-black transform scale-x-[-1]" viewBox="0 0 200 260" fill="currentColor" aria-hidden="true">
+        <path d="M40 260 C55 180, 70 130, 85 95 C90 85, 95 85, 95 95 C85 135, 72 185, 62 260 Z"/>
+        <path d="M88 92 C60 65, 25 65, 5 85 C30 78, 55 82, 82 98 Z"/>
+        <path d="M90 88 C75 50, 45 30, 15 35 C45 45, 68 62, 85 92 Z"/>
+        <path d="M92 88 C105 45, 140 30, 175 40 C140 48, 115 62, 96 92 Z"/>
+        <path d="M94 94 C130 70, 165 75, 190 100 C160 88, 130 85, 96 100 Z"/>
+    </svg>
+
+    <!-- Main Game Container -->
+    <main class="relative z-10 w-full max-w-md mx-auto h-full flex flex-col justify-center">
+
+        <!-- ==================== 1. START SCREEN ==================== -->
+        <section id="start-screen" class="bg-[#140724]/90 backdrop-blur-md border-2 border-[#ff2a85] rounded-2xl p-6 sm:p-8 text-center neon-border-pink animate-pop my-auto">
+            <div class="inline-block bg-gradient-to-r from-[#ff2a85] to-[#ff7b00] text-white text-xs font-extrabold tracking-widest uppercase px-3 py-1 rounded-full mb-4 shadow-md">
+                QUANTO RI-CONOSCI IL TUO FIDANZATO?
+            </div>
+
+            <div class="relative mb-2">
+                <span class="font-vice text-3xl sm:text-4xl text-[#00f0ff] neon-text-cyan block -mt-1 transform -rotate-2">
+                    Indovina Chi?
+                </span>
+                <h1 class="font-gta text-5xl sm:text-6xl leading-none tracking-tight text-white drop-shadow-[0_4px_0_#ff2a85]">
+                    MICHI O<br>NON MICHI?
+                </h1>
+            </div>
+
+            <p class="text-sm text-purple-200/80 mt-2 mb-8" style="margin-top: 20px;">
+                5 carte misteriose. 1 fidanzato. Nessun aiuto da casa.<br>
+                Riconoscerai il tuo dolce fidanzatino?
+            </p>
+
+            <button id="btn-start" class="w-full py-4 px-6 rounded-xl font-gta text-2xl tracking-wider text-[#140724] bg-gradient-to-r from-[#00f0ff] via-[#70f8ff] to-[#00f0ff] active:scale-95 active:brightness-90 transition-transform shadow-[0_0_20px_rgba(0,240,255,0.6)] cursor-pointer">
+                INIZIA LA PARTITA
+            </button>
+        </section>
+
+        <!-- ==================== 2. GAMEPLAY SCREEN ==================== -->
+        <section id="game-screen" class="hidden flex-col justify-between gap-2.5 sm:gap-4 h-full max-h-[820px] py-1 animate-pop">
+            <!-- Top Indovina Chi HUD (Compact for mobile) -->
+            <div class="shrink-0 bg-[#140724]/90 backdrop-blur-md border border-[#00f0ff]/60 rounded-xl px-3.5 py-2.5 flex items-center justify-between shadow-lg">
+                <div>
+                    <span class="text-[10px] uppercase tracking-widest text-[#00f0ff] font-bold block leading-tight">Carta</span>
+                    <span id="hud-round" class="font-gta text-lg sm:text-xl text-white leading-tight">1 / 5</span>
+                </div>
+                <div class="text-right">
+                    <span class="text-[10px] uppercase tracking-widest text-[#ff2a85] font-bold block leading-tight">Punteggio</span>
+                    <div id="hud-stars" class="flex gap-1 text-base sm:text-lg leading-tight" aria-label="Punteggio">
+                        <!-- Stars injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Indovina Chi Photo Card (Adaptive flex-1 container) -->
+            <div class="relative flex-1 min-h-0 bg-[#140724]/95 border-4 border-[#ff2a85] rounded-2xl p-2.5 sm:p-3 neon-border-pink overflow-hidden flex flex-col">
+                <div class="shrink-0 flex items-center justify-between px-1 pb-1.5">
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#00f0ff]">Identikit #Michi</span>
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-200/80">Indovina Chi?</span>
+                </div>
+                <div class="relative w-full h-full flex-1 min-h-0 rounded-xl overflow-hidden bg-black/60 border border-white/15 flex items-center justify-center">
+                    <img id="game-photo" src="" alt="Foto misteriosa" class="w-full h-full object-cover transition-transform duration-300" onerror="this.src='https://placehold.co/600x600/2b0b42/00f0ff?text=FOTO+NON+TROVATA'">
+
+                    <!-- Feedback Overlay (Hidden until guess) -->
+                    <div id="feedback-overlay" class="hidden absolute inset-0 bg-black/85 backdrop-blur-sm flex-col items-center justify-center p-4 text-center animate-pop">
+                        <h2 id="feedback-title" class="font-gta text-5xl sm:text-6xl mb-2 tracking-wider"></h2>
+                        <p id="feedback-subtitle" class="text-xs font-extrabold uppercase tracking-widest mb-3 px-3 py-1 rounded-full"></p>
+                        <p id="feedback-caption" class="text-sm sm:text-base text-gray-200 italic mb-5 max-w-xs"></p>
+                        <button id="btn-next" class="w-full max-w-xs py-4 px-6 rounded-xl font-gta text-xl tracking-wider text-[#140724] bg-gradient-to-r from-[#00f0ff] to-[#5efce8] active:scale-95 active:brightness-90 transition-transform cursor-pointer shadow-lg">
+                            PROSSIMA CARTA →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons (Thumb-friendly bottom zone) -->
+            <div id="action-buttons" class="shrink-0 grid grid-cols-2 gap-3 pb-1">
+                <button id="btn-michi" class="py-4 sm:py-5 px-3 rounded-2xl font-gta text-xl sm:text-2xl tracking-wide bg-[#140724]/95 border-2 border-[#00f0ff] text-[#00f0ff] active:bg-[#00f0ff] active:text-[#140724] active:scale-95 transition-all neon-border-cyan cursor-pointer">
+                    È MICHI
+                </button>
+                <button id="btn-not-michi" class="py-4 sm:py-5 px-3 rounded-2xl font-gta text-xl sm:text-2xl tracking-wide bg-[#140724]/95 border-2 border-[#ff2a85] text-[#ff2a85] active:bg-[#ff2a85] active:text-white active:scale-95 transition-all neon-border-pink cursor-pointer">
+                    NON È MICHI
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 3. END SCREEN ==================== -->
+        <section id="end-screen" class="hidden bg-[#140724]/95 backdrop-blur-md border-2 border-[#00f0ff] rounded-2xl p-6 sm:p-8 text-center neon-border-cyan animate-pop my-auto">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-[#ff2a85] block mb-1">Partita Terminata</span>
+            <h2 class="font-gta text-4xl sm:text-5xl text-white mb-4">RISULTATO FINALE</h2>
+
+            <div class="my-6 py-5 px-4 rounded-2xl bg-gradient-to-br from-[#2b0b42] to-[#140724] border border-white/15">
+                <div id="final-score" class="font-gta text-6xl sm:text-7xl text-[#00f0ff] neon-text-cyan">
+                    0 / 5
+                </div>
+                <div id="final-rank" class="font-vice text-2xl sm:text-3xl text-[#ff2a85] mt-2">
+                    Rank
+                </div>
+                <p id="final-message" class="text-sm text-purple-100/90 mt-3 leading-relaxed"></p>
+            </div>
+
+            <button id="btn-restart" class="w-full py-4 px-6 rounded-xl font-gta text-2xl tracking-wider text-white bg-gradient-to-r from-[#ff2a85] to-[#ff7b00] active:scale-95 active:brightness-90 transition-transform shadow-[0_0_20px_rgba(255,42,133,0.5)] cursor-pointer">
+                RIGIOCA
+            </button>
+        </section>
+
+    </main>
+
+    <script>
+        /**
+         * ============================================================================
+         * CONFIGURAZIONE FOTO (PERSONALIZZA QUI!)
+         * ============================================================================
+         * Inserisci qui le tue foto. Puoi usare:
+         * - Percorsi locali (es. "./foto/michi1.jpg") se metti le foto nella cartella "foto"
+         * - Link diretti a immagini online
+         *
+         * Campi per ogni foto:
+         * - url: link o percorso dell'immagine
+         * - isMichi: true se è Michi, false se NON è Michi
+         * - caption: frase ironica che appare dopo aver risposto
+         */
+
+        let PHOTO_POOL = [];
+
+        async function loadPhotos() {
+            try {
+                const response = await fetch('./photos.json');
+                PHOTO_POOL = await response.json();
+            } catch (error) {
+                console.error('Errore nel caricamento di photos.json:', error);
+                alert('Impossibile caricare le foto. Se sei su PC, apri con Live Server!');
+            }
+        }
+
+        const TOTAL_ROUNDS = 5;
+
+        // Stato del gioco
+        let currentRound = 0;
+        let score = 0;
+        let gamePhotos = [];
+        let isAnswered = false;
+
+        // Elementi DOM
+        const startScreen = document.getElementById('start-screen');
+        const gameScreen = document.getElementById('game-screen');
+        const endScreen = document.getElementById('end-screen');
+
+        const hudRound = document.getElementById('hud-round');
+        const hudStars = document.getElementById('hud-stars');
+        const gamePhoto = document.getElementById('game-photo');
+
+        const feedbackOverlay = document.getElementById('feedback-overlay');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackSubtitle = document.getElementById('feedback-subtitle');
+        const feedbackCaption = document.getElementById('feedback-caption');
+
+        const btnStart = document.getElementById('btn-start');
+        const btnMichi = document.getElementById('btn-michi');
+        const btnNotMichi = document.getElementById('btn-not-michi');
+        const btnNext = document.getElementById('btn-next');
+        const btnRestart = document.getElementById('btn-restart');
+
+        const finalScore = document.getElementById('final-score');
+        const finalRank = document.getElementById('final-rank');
+        const finalMessage = document.getElementById('final-message');
+
+        // Mescola l'array (Fisher-Yates) e prende 5 foto casuali
+        let lastUsedUrls = new Set();
+
+        function pickRandomPhotos() {
+            // Prova prima a prendere foto non usate nell'ultima partita
+            let available = PHOTO_POOL.filter(p => !lastUsedUrls.has(p.url));
+
+            // Se non bastano (es. hai poche foto), ripesca da tutto il pool
+            if (available.length < TOTAL_ROUNDS) {
+                available = [...PHOTO_POOL];
+                lastUsedUrls.clear();
+            }
+
+            // Fisher-Yates shuffle
+            for (let i = available.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [available[i], available[j]] = [available[j], available[i]];
+            }
+
+            const selected = available.slice(0, Math.min(TOTAL_ROUNDS, available.length));
+
+            // Salva quelle usate in questa partita
+            lastUsedUrls = new Set(selected.map(p => p.url));
+
+            return selected;
+        }
+
+        // Aggiorna le stelline "Wanted" nell'HUD
+        function renderStars() {
+            hudStars.innerHTML = '';
+            for (let i = 0; i < TOTAL_ROUNDS; i++) {
+                const star = document.createElement('span');
+                star.textContent = '★';
+                star.className = i < score
+                    ? 'text-[#00f0ff] drop-shadow-[0_0_6px_#00f0ff]'
+                    : 'text-white/20';
+                hudStars.appendChild(star);
+            }
+        }
+
+        // Carica subito le foto all'apertura della pagina
+        loadPhotos();
+
+        // Avvia una nuova partita
+        function startGame() {
+            currentRound = 0;
+            score = 0;
+            gamePhotos = pickRandomPhotos();
+
+            startScreen.classList.add('hidden');
+            endScreen.classList.add('hidden');
+            gameScreen.classList.remove('hidden');
+            gameScreen.classList.add('flex');
+
+            loadRound();
+        }
+
+        // Carica il round corrente
+        function loadRound() {
+            isAnswered = false;
+            const item = gamePhotos[currentRound];
+
+            hudRound.textContent = `${currentRound + 1} / ${gamePhotos.length}`;
+            renderStars();
+
+            gamePhoto.src = item.url;
+            feedbackOverlay.classList.add('hidden');
+            feedbackOverlay.classList.remove('flex');
+
+            btnMichi.disabled = false;
+            btnNotMichi.disabled = false;
+            btnMichi.classList.remove('opacity-50');
+            btnNotMichi.classList.remove('opacity-50');
+        }
+
+        // Gestisce la risposta dell'utente
+        function handleGuess(userSaidMichi) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const item = gamePhotos[currentRound];
+            const isCorrect = (userSaidMichi === item.isMichi);
+
+            if (isCorrect) {
+                score++;
+                renderStars();
+                feedbackTitle.textContent = "RESPECT +";
+                feedbackTitle.className = "font-gta text-5xl sm:text-6xl mb-2 tracking-wider text-[#00f0ff] neon-text-cyan";
+                feedbackSubtitle.textContent = "MISSION PASSED";
+                feedbackSubtitle.className = "text-xs font-extrabold uppercase tracking-widest mb-4 px-3 py-1 rounded-full bg-[#00f0ff]/20 text-[#00f0ff] border border-[#00f0ff]/50";
+            } else {
+                feedbackTitle.textContent = "WASTED";
+                feedbackTitle.className = "font-gta text-5xl sm:text-6xl mb-2 tracking-wider text-[#ff2a85] neon-text-pink";
+                feedbackSubtitle.textContent = "RISPOSTA SBAGLIATA";
+                feedbackSubtitle.className = "text-xs font-extrabold uppercase tracking-widest mb-4 px-3 py-1 rounded-full bg-[#ff2a85]/20 text-[#ff2a85] border border-[#ff2a85]/50";
+            }
+
+            feedbackCaption.textContent = isCorrect ? item.msgOk : item.msgKo;
+            btnNext.textContent = (currentRound + 1 < gamePhotos.length)
+                ? "PROSSIMA CARTA →"
+                : "VEDI RISULTATO →";
+
+            feedbackOverlay.classList.remove('hidden');
+            feedbackOverlay.classList.add('flex');
+
+            btnMichi.disabled = true;
+            btnNotMichi.disabled = true;
+            btnMichi.classList.add('opacity-50');
+            btnNotMichi.classList.add('opacity-50');
+        }
+
+        // Passa al round successivo o alla schermata finale
+        function nextStep() {
+            currentRound++;
+            if (currentRound < gamePhotos.length) {
+                loadRound();
+            } else {
+                showEndScreen();
+            }
+        }
+
+        // Mostra il punteggio finale e il grado GTA
+        function showEndScreen() {
+            gameScreen.classList.add('hidden');
+            gameScreen.classList.remove('flex');
+            endScreen.classList.remove('hidden');
+
+            finalScore.textContent = `${score} / ${gamePhotos.length}`;
+
+            let rank = "";
+            let message = "";
+
+            if (score <= 1) {
+                rank = "Ma che minchia stai combinando?";
+                message = "Va bene tutto, ma sto gioco è semplice eh...";
+            } else if (score <= 3) {
+                rank = "salvato il salvabile...";
+                message = "Insomma, una merda di risultato.";
+            } else if (score === 4) {
+                rank = "Porca di quella vacca per poco!";
+                message = "Siam pure riusciti a sbagliarne uno?";
+            } else {
+                rank = "Grazie Graziella...";
+                message = "5 su 5! Ma che vuoi pure un applauso!?";
+            }
+
+            finalRank.textContent = rank;
+            finalMessage.textContent = message;
+        }
+
+        // Event Listeners
+        btnStart.addEventListener('click', startGame);
+        btnMichi.addEventListener('click', () => handleGuess(true));
+        btnNotMichi.addEventListener('click', () => handleGuess(false));
+        btnNext.addEventListener('click', nextStep);
+        btnRestart.addEventListener('click', startGame);
+    </script>
+</body>
+</html>

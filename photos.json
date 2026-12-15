@@ -1,0 +1,110 @@
+[
+  {
+    "url": "./immagini/michi1.jpeg",
+    "isMichi": true,
+    "msgOk": "Candidato alle prossime elezioni.",
+    "msgKo": "Forse era vestito troppo elegante."
+  },
+  {
+    "url": "./immagini/michi2.png",
+    "isMichi": true,
+    "msgOk": "Mamma mia che cucciolo!",
+    "msgKo": "Ma come?! Era un cucciolo."
+  },
+  {
+    "url": "./immagini/michi3.png",
+    "isMichi": true,
+    "msgOk": "Proprio lui! Qua era a CACCIA!",
+    "msgKo": "Nooo! Questo è proprio lui! Qua era a CACCIA!"
+  },
+  {
+    "url": "./immagini/michi4.png",
+    "isMichi": true,
+    "msgOk": "Figa se era ingainato qua!",
+    "msgKo": "Era bello in gaina!"
+  },
+  {
+    "url": "./immagini/michi5.png",
+    "isMichi": true,
+    "msgOk": "Gang gang! Mich nel club!",
+    "msgKo": "Cap totale, Mich nel club!"
+  },
+  {
+    "url": "./immagini/michi6.png",
+    "isMichi": true,
+    "msgOk": "Stupido sexy Mich!",
+    "msgKo": "Stupido sexy Mich!"
+  },
+  {
+    "url": "./immagini/michi7.png",
+    "isMichi": true,
+    "msgOk": "Che romantico, guarda l'orizzonte!",
+    "msgKo": "Vabbè dai, era di spalle..."
+  },
+  {
+    "url": "./immagini/schwarzenegger.avif",
+    "isMichi": false,
+    "msgOk": "Un paio di Hyrox ancora e ci siamo...",
+    "msgKo": "Seeee, je piacerebbe..."
+  },
+  {
+    "url": "./immagini/sciurca.png",
+    "isMichi": false,
+    "msgOk": "Ulalà, bien mon amì! C'est lo Sciurca!",
+    "msgKo": "Qu'est-ce que c'est uno Sciurca? Era lui lo Sciurca!"
+  },
+  {
+    "url": "./immagini/vrbic.png",
+    "isMichi": false,
+    "msgOk": "Mamma mia che sguardo, mi sto eccitando!",
+    "msgKo": "Che cazzo stai dicendo frah!"
+  },
+  {
+    "url": "./immagini/australopiteco.png",
+    "isMichi": false,
+    "msgOk": "Cristo santo che mostro!",
+    "msgKo": "Vabbè brother però manco a fa' così..."
+  },
+  {
+    "url": "./immagini/nero.png",
+    "isMichi": false,
+    "msgOk": "Un tizio nero.",
+    "msgKo": "Un tizio nero."
+  },
+  {
+    "url": "./immagini/loris.png",
+    "isMichi": false,
+    "msgOk": "Bel cappello.",
+    "msgKo": "Qualità dell'immagine non top, però..."
+  },
+  {
+    "url": "./immagini/steppo.png",
+    "isMichi": false,
+    "msgOk": "Sì era il mio pisello quello.",
+    "msgKo": "Forse ti ha distratto qualcosa?"
+  },
+  {
+    "url": "./immagini/sudo.png",
+    "isMichi": false,
+    "msgOk": "Non fotti col boss.",
+    "msgKo": "Mamma mia che stile ragazzi!"
+  },
+  {
+    "url": "./immagini/momo.png",
+    "isMichi": false,
+    "msgOk": "S'è fatto il fisichino il ragazzo.",
+    "msgKo": "Il pettorale inganna..."
+  },
+  {
+    "url": "./immagini/longo1.png",
+    "isMichi": false,
+    "msgOk": "Minchia il Longo sembrava Michi qua!",
+    "msgKo": "Sembrava Michi per davvero, ma è quel toro del LONGO!"
+  },
+  {
+    "url": "./immagini/seb.png",
+    "isMichi": false,
+    "msgOk": "Qu'est-ce que c'est?",
+    "msgKo": "Principè e il pirata?"
+  }
+]
