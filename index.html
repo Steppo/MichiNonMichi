@@ -280,31 +280,82 @@
         const finalRank = document.getElementById('final-rank');
         const finalMessage = document.getElementById('final-message');
 
-        // Mescola l'array (Fisher-Yates) e prende 5 foto casuali
-        let lastUsedUrls = new Set();
+        // Tiene traccia delle ultime due partite anche dopo un refresh.
+        const RECENT_GAMES_KEY = 'michi-non-michi-recent-games';
+
+        function readRecentGames() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(RECENT_GAMES_KEY) || '[]');
+                return Array.isArray(saved) ? saved.filter(Array.isArray).slice(-2) : [];
+            } catch (error) {
+                return [];
+            }
+        }
+
+        let recentGames = readRecentGames();
+
+        function shuffle(items) {
+            const shuffled = [...items];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function pickFromCategory(items, count, selectedUrls) {
+            const lastGameUrls = new Set(recentGames.at(-1) || []);
+            const recentUrls = new Set(recentGames.flat());
+
+            // Prima foto assenti dalle ultime due partite, poi foto vecchie,
+            // e solo come ultima risorsa foto della partita appena conclusa.
+            const groups = [
+                items.filter(photo => !recentUrls.has(photo.url)),
+                items.filter(photo => recentUrls.has(photo.url) && !lastGameUrls.has(photo.url)),
+                items.filter(photo => lastGameUrls.has(photo.url))
+            ];
+
+            const picked = [];
+            for (const group of groups) {
+                for (const photo of shuffle(group)) {
+                    if (picked.length === count) break;
+                    if (!selectedUrls.has(photo.url)) {
+                        picked.push(photo);
+                        selectedUrls.add(photo.url);
+                    }
+                }
+                if (picked.length === count) break;
+            }
+            return picked;
+        }
 
         function pickRandomPhotos() {
-            // Prova prima a prendere foto non usate nell'ultima partita
-            let available = PHOTO_POOL.filter(p => !lastUsedUrls.has(p.url));
+            const michiPhotos = PHOTO_POOL.filter(photo => photo.isMichi);
+            const otherPhotos = PHOTO_POOL.filter(photo => !photo.isMichi);
 
-            // Se non bastano (es. hai poche foto), ripesca da tutto il pool
-            if (available.length < TOTAL_ROUNDS) {
-                available = [...PHOTO_POOL];
-                lastUsedUrls.clear();
+            if (michiPhotos.length < 1 || otherPhotos.length < 2 || PHOTO_POOL.length < TOTAL_ROUNDS) {
+                throw new Error(`Servono almeno 1 foto di Michi, 2 foto non di Michi e ${TOTAL_ROUNDS} foto in totale.`);
             }
 
-            // Fisher-Yates shuffle
-            for (let i = available.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [available[i], available[j]] = [available[j], available[i]];
+            const michiCount = Math.floor(Math.random() * Math.min(3, michiPhotos.length)) + 1;
+            const selectedUrls = new Set();
+            const selected = [
+                ...pickFromCategory(michiPhotos, michiCount, selectedUrls),
+                ...pickFromCategory(otherPhotos, TOTAL_ROUNDS - michiCount, selectedUrls)
+            ];
+            if (selected.length !== TOTAL_ROUNDS) {
+                throw new Error(`Non ci sono abbastanza foto per una partita da ${TOTAL_ROUNDS} carte.`);
+            }
+            const game = shuffle(selected);
+
+            recentGames = [...recentGames, game.map(photo => photo.url)].slice(-2);
+            try {
+                localStorage.setItem(RECENT_GAMES_KEY, JSON.stringify(recentGames));
+            } catch (error) {
+                // Il gioco continua anche se il browser blocca l'archiviazione locale.
             }
 
-            const selected = available.slice(0, Math.min(TOTAL_ROUNDS, available.length));
-
-            // Salva quelle usate in questa partita
-            lastUsedUrls = new Set(selected.map(p => p.url));
-
-            return selected;
+            return game;
         }
 
         // Aggiorna le stelline "Wanted" nell'HUD
@@ -325,9 +376,20 @@
 
         // Avvia una nuova partita
         function startGame() {
+            if (!PHOTO_POOL.length) {
+                alert('Le foto non sono ancora pronte. Riprova tra un momento!');
+                return;
+            }
+
             currentRound = 0;
             score = 0;
-            gamePhotos = pickRandomPhotos();
+            try {
+                gamePhotos = pickRandomPhotos();
+            } catch (error) {
+                console.error('Impossibile iniziare la partita:', error);
+                alert(error.message);
+                return;
+            }
 
             startScreen.classList.add('hidden');
             endScreen.classList.add('hidden');

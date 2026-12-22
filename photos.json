@@ -54,6 +54,42 @@
     "msgKo": "Un po' più a destra, un po' più a sinistra."
   },
   {
+    "url": "./immagini/michi10.jpg",
+    "isMichi": true,
+    "msgOk": "Tamarrissimo!",
+    "msgKo": "Cafonaggine totale."
+  },
+  {
+    "url": "./immagini/michi11.jpg",
+    "isMichi": true,
+    "msgOk": "SuperMich!",
+    "msgKo": "Un aero? Superman? No, è Mich!"
+  },
+  {
+    "url": "./immagini/michi12.jpg",
+    "isMichi": true,
+    "msgOk": "Nascondete i regali.",
+    "msgKo": "Qualcuno ruberà il Natale..."
+  },
+  {
+    "url": "./immagini/michi13.jpg",
+    "isMichi": true,
+    "msgOk": "Ehilà cowboy.",
+    "msgKo": "Questa città è troppo piccola per tutti e due."
+  },
+  {
+    "url": "./immagini/michi14.jpg",
+    "isMichi": true,
+    "msgOk": "Infermabile.",
+    "msgKo": "Quello sguardo lì."
+  },
+  {
+    "url": "./immagini/michi15.jpg",
+    "isMichi": true,
+    "msgOk": "Nel cazzo di PRIME!",
+    "msgKo": "DAI PERÒÒÒ!"
+  },
+  {
     "url": "./immagini/schwarzenegger.avif",
     "isMichi": false,
     "msgOk": "Un paio di Hyrox ancora e ci siamo...",
@@ -78,12 +114,6 @@
     "msgKo": "Vabbè brother però manco a fa' così..."
   },
   {
-    "url": "./immagini/nero.jpg",
-    "isMichi": false,
-    "msgOk": "Un tizio nero.",
-    "msgKo": "Un tizio nero."
-  },
-  {
     "url": "./immagini/loris.jpg",
     "isMichi": false,
     "msgOk": "Bel cappello.",
@@ -104,8 +134,8 @@
   {
     "url": "./immagini/momo.jpg",
     "isMichi": false,
-    "msgOk": "S'è fatto il fisichino il ragazzo.",
-    "msgKo": "Il pettorale inganna..."
+    "msgOk": "Bei tempi...",
+    "msgKo": "Momo assetatissimo!"
   },
   {
     "url": "./immagini/longo1.jpg",
@@ -118,5 +148,35 @@
     "isMichi": false,
     "msgOk": "Qu'est-ce que c'est?",
     "msgKo": "Principè e il pirata?"
+  },
+  {
+    "url": "./immagini/ele.jpg",
+    "isMichi": false,
+    "msgOk": "Gnam!",
+    "msgKo": "Che porcella."
+  },
+  {
+    "url": "./immagini/chiara.jpg",
+    "isMichi": false,
+    "msgOk": "Baci baci!",
+    "msgKo": "Eh però manco riconoscersi..."
+  },
+  {
+    "url": "./immagini/sara.jpg",
+    "isMichi": false,
+    "msgOk": "Tanti auguri!",
+    "msgKo": "Soffia soffia."
+  },
+  {
+    "url": "./immagini/alessia.jpg",
+    "isMichi": false,
+    "msgOk": "Certe foto fanno giri immensi e poi ritornano.",
+    "msgKo": "Certe foto fanno giri immensi e poi ritornano."
+  },
+  {
+    "url": "./immagini/alice.jpg",
+    "isMichi": false,
+    "msgOk": "I ragazzi si divertono.",
+    "msgKo": "Foto sfocata? Il ritmo non si ferma mai."
   }
 ]
